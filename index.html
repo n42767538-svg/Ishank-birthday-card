@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Birthday Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Kalam&family=Dancing+Script&family=Pacifico&family=Parisienne&family=Satisfy&family=Lobster&family=Playfair+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--top:#DCEEFF;--bot:#FAF7F2;--gold:#C59B5F;--navy:#1F3B5B;--script:'Great Vibes'}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 16px/1.6 Nunito,system-ui,sans-serif;color:var(--navy);background:linear-gradient(var(--top),var(--bot) 70%);min-height:100vh;overflow-x:hidden}
+#bar{position:fixed;top:env(safe-area-inset-top,0);left:0;height:3px;width:0;background:var(--gold);z-index:20}
+main{max-width:440px;margin:auto;padding:0 20px;text-align:center}
+.script,h2{font-family:var(--script),Kalam,cursive;font-weight:400}
+h1{font:400 clamp(64px,21vw,96px)/1.2 var(--script),Kalam,cursive;overflow-wrap:anywhere}
+h2{font-size:40px;margin-bottom:14px}
+section{padding:30px 0}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative}
+#bow{position:absolute;top:8px;right:-12px;width:120px}
+.bal{position:absolute;width:44px;height:56px;border-radius:50%;opacity:.85;animation:float 5s ease-in-out infinite alternate}
+.bal:after{content:"";position:absolute;left:50%;top:100%;height:50px;border-left:1px solid var(--gold)}
+@keyframes float{to{transform:translateY(-18px) rotate(4deg)}}
+.cue{position:absolute;bottom:24px;left:0;right:0;color:var(--navy);text-decoration:none;font-size:14px}
+.card{background:#fffc;border:1px solid var(--gold);border-radius:22px;padding:22px}
+.arch{width:min(280px,100%);aspect-ratio:3/4;margin:auto;padding:8px;border:2px solid var(--gold);border-radius:999px 999px 18px 18px}
+img{display:block;width:100%;height:100%;object-fit:cover;background:linear-gradient(135deg,var(--top),#f1e2c8)}
+.arch img{border-radius:999px 999px 12px 12px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.count div{flex:1;background:#fff;border:1px solid var(--gold);border-radius:14px;padding:10px 2px;font-size:12px}
+.count b{display:block;font-size:28px}
+button,.btn{font:600 15px Nunito,system-ui,sans-serif;background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:99px;padding:11px 18px;text-decoration:none;cursor:pointer}
+.ghost{background:transparent;color:var(--navy)}
+.banner{background:var(--navy);color:#fff;border-radius:18px;padding:26px 18px;border-bottom:5px solid var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid img{aspect-ratio:1;border-radius:16px;border:1px solid var(--gold)}
+.time{list-style:none;text-align:left;border-left:2px solid var(--gold);margin-left:8px}
+.time li{padding:0 0 18px 20px;position:relative}
+.time li:before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.dress{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px}
+.dress .card{padding:14px 6px}
+.dress i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 8px;border:2px solid var(--gold)}
+.pill{background:#fff;border:1px solid var(--gold);border-radius:99px;padding:7px 14px}
+footer{padding:40px 0 calc(90px + env(safe-area-inset-bottom,0px));font-size:36px}
+.js .rv{opacity:0;transform:translateY(28px) scale(.97);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+#fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30}
+#panel{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:480px;height:55vh;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px #1f3b5b40;z-index:40;display:flex;flex-direction:column}
+#panel[hidden],#fab[hidden]{display:none}
+#tabs{flex:none;display:flex;gap:6px;padding:12px;overflow-x:auto}
+#tabs button{padding:7px 13px;font-size:13px}
+.tab{flex:1;min-height:0;overflow:auto;padding:4px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+label{display:block;font-size:13px;margin-bottom:8px}
+input,textarea{width:100%;font:16px Nunito,sans-serif;padding:9px;border:1px solid #bbb;border-radius:10px;color:var(--navy)}
+.order{display:flex;gap:6px;align-items:center;margin-top:8px}
+.order span{flex:1}
+#bow g{fill:var(--gold);fill-opacity:.55;stroke:var(--gold)}
+#look{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30}
+#pick{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:480px;max-height:45vh;overflow:auto;background:#fff;padding:16px;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px #0003;z-index:35;text-align:center}
+#look[hidden],#pick[hidden]{display:none}
+.opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+input[type=checkbox]{width:auto;margin-right:10px;transform:scale(1.3)}
+input[type=color]{height:44px;padding:2px}
+@media(prefers-reduced-motion:reduce){.bal{animation:none}.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* 3D */
+.bal{box-shadow:inset -10px -12px 16px #0002,inset 9px 9px 12px #fff9;animation-name:float3d}
+@keyframes float3d{from{transform:perspective(300px) rotateY(-35deg)}to{transform:perspective(300px) translateY(-24px) rotateY(35deg) rotate(6deg)}}
+#bow{filter:drop-shadow(0 8px 6px #0003);transform-origin:50% 30%;animation:swing 4s ease-in-out infinite alternate}
+@keyframes swing{from{transform:perspective(400px) rotateY(-30deg) rotate(-4deg)}to{transform:perspective(400px) rotateY(30deg) rotate(4deg)}}
+h1{text-shadow:1px 1px 0 var(--gold),2px 3px 0 var(--gold),4px 8px 12px #0003;animation:pop 1.3s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:perspective(600px) rotateX(-90deg) scale(.5)}}
+.js .rv{transform:perspective(800px) translateY(40px) rotateX(18deg) scale(.95)}
+.js .rv.in{transform:none}
+.arch{box-shadow:0 18px 30px #0002;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:perspective(700px) rotateY(-9deg)}to{transform:perspective(700px) rotateY(9deg)}}
+.card,.grid img,.count div{box-shadow:0 10px 20px #0000001a}
+.count div:last-child b{animation:flip .5s ease-out}
+@keyframes flip{from{transform:perspective(200px) rotateX(-90deg)}}
+.cube{width:70px;height:70px;margin:8px auto 34px;position:relative;transform-style:preserve-3d;animation:spin 7s linear infinite}
+.cube i{position:absolute;inset:0;border:2px solid #fff8;background:linear-gradient(90deg,var(--gold) 42%,#fff 42% 58%,var(--gold) 58%)}
+@keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.conf{position:fixed;top:-20px;width:8px;height:13px;pointer-events:none;z-index:5;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotateX(720deg) rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){#bow,h1,.arch,.cube,.count b{animation:none!important}.conf{display:none}.js .rv{transform:none}}
+figcaption{font-size:14px;font-weight:600;margin-top:4px}
+#about p{margin-bottom:6px}
+.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 0 24px;position:relative;scrollbar-width:none}
+.grid::-webkit-scrollbar{display:none}
+.grid>*{flex:0 0 78%;scroll-snap-align:start}
+.nav{display:flex;justify-content:center;align-items:center;gap:14px;font-weight:800}.nav button{font-size:22px;padding:4px 18px}
+#lock{position:fixed;inset:0;background:#0008;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}#lock[hidden]{display:none}
+</style></head><body>
+<div id="bar"></div>
+<main>
+<section class="hero">
+<svg id="bow" viewBox="0 0 120 120" aria-hidden="true"><g stroke-width="2"><path d="M60 40C30 5 5 25 15 45s35 8 45-5zM60 40c30-35 55-15 45 5s-35 8-45-5z"/><path d="M56 44L32 108l17-9 9 14 6-68zM64 44l24 64-17-9-9 14-6-68z"/><circle cx="60" cy="41" r="10"/></g></svg>
+<i class="bal" style="left:0;top:9%;background:#a9cff5"></i><i class="bal" style="left:18%;top:17%;background:#C59B5F;animation-delay:-2s;scale:.7"></i><i class="bal" style="right:2%;top:70%;background:#f6c9d6;animation-delay:-3s"></i><i class="bal" style="left:3%;top:72%;background:#e9d3a8;animation-delay:-1s;scale:.8"></i>
+<p data-k="intro"></p><h1 data-k="name"></h1><p data-k="age" style="font-size:20px;font-weight:800"></p>
+<a class="cue" href="#photo">Scroll down<br>⌄</a>
+</section>
+<section id="photo" class="rv"><div class="arch"><img data-img="p0" alt="Birthday child"></div><p data-k="message" style="margin-top:16px"></p></section>
+<section class="rv extra" id="x_family" style="display:none"><div class="card"><h2>Family invitation</h2><p data-k="family" style="white-space:pre-line"></p></div></section>
+<section class="rv extra" id="x_about" style="display:none"><div class="card"><h2>Birthday star</h2><div id="about"></div></div></section>
+<section class="rv"><h2>Counting down</h2><div class="row count" id="count"></div></section>
+<section class="rv"><div class="card"><h2>The celebration</h2><p id="when" style="font-weight:800"></p><p data-k="venue" style="font-weight:800;margin-top:10px"></p><p data-k="address"></p><p class="row" style="margin-top:14px"><a class="btn" id="dir" target="_blank" rel="noopener">Directions</a><button class="ghost" id="copyAddr">Copy address</button></p></div></section>
+<section class="rv"><div class="banner"><div class="cube" aria-hidden="true"><i style="transform:rotateY(0deg) translateZ(35px)"></i><i style="transform:rotateY(90deg) translateZ(35px)"></i><i style="transform:rotateY(180deg) translateZ(35px)"></i><i style="transform:rotateY(270deg) translateZ(35px)"></i><i style="transform:rotateX(90deg) translateZ(35px)"></i><i style="transform:rotateX(-90deg) translateZ(35px)"></i></div><h2>Return gifts</h2><p data-k="gifts"></p></div></section>
+<section class="rv"><h2>Little moments</h2><div class="grid"><img data-img="p1" alt="Memory 1"><img data-img="p2" alt="Memory 2"><img data-img="p3" alt="Memory 3"><img data-img="p4" alt="Memory 4"></div></section>
+<section class="rv extra" id="x_grow" style="display:none"><h2>Growing up</h2><div class="grid" id="grow"><figure><img data-img="p5" alt="Growing up 1"><figcaption></figcaption></figure><figure><img data-img="p6" alt="Growing up 2"><figcaption></figcaption></figure><figure><img data-img="p7" alt="Growing up 3"><figcaption></figcaption></figure><figure><img data-img="p8" alt="Growing up 4"><figcaption></figcaption></figure></div></section>
+<section class="rv"><h2>Party timeline</h2><ul class="time" id="timeline"></ul></section>
+<section class="rv"><h2>Dress code</h2><div class="dress" id="dress"></div></section>
+<section class="rv"><h2>Feast</h2><div class="row" id="feast"></div><h2 style="margin-top:28px">Entertainment</h2><div class="row" id="fun"></div></section>
+<section class="rv extra" id="x_wish" style="display:none"><div class="card"><h2>Send your wishes</h2><textarea id="wishText" rows="3" aria-label="Your wish"></textarea><p style="margin-top:10px"><button id="wishBtn">Send on WhatsApp</button></p></div></section>
+<section class="rv"><div class="card"><h2>Will you join us?</h2><a class="btn" id="rsvp" target="_blank" rel="noopener">RSVP on WhatsApp</a><p style="margin-top:12px"><button class="ghost" id="shareBtn">Share invitation</button></p></div></section>
+<footer class="script rv">With love,<br><span data-k="hosts"></span></footer>
+</main>
+<button id="fab" hidden>Admin</button>
+<button id="look" hidden>🎨 Colour &amp; font</button>
+<div id="pick" hidden></div>
+<div id="lock" hidden><div class="card" style="background:#fff"><label>Admin PIN<input id="pin" type="password" inputmode="numeric"></label><button id="pinOk">Open</button> <button class="ghost" id="pinNo">Cancel</button></div></div>
+<div id="panel" hidden>
+<div id="tabs"><button data-t="orders">Orders</button><button data-t="content">Content</button><button data-t="style">Style</button><button data-t="deliver">Deliver</button><button data-t="sections">Hide/Show</button><button class="ghost" id="close">Close</button><button class="ghost" id="lockBtn">🔒 Lock</button></div>
+<div class="tab" id="orders"><label>Customer / order name<input id="oname"></label><button id="save">Save as new order</button> <button class="ghost" id="update">Update loaded order</button><label style="margin-top:14px">Customer mobile number<input id="cphone" type="tel" inputmode="numeric"></label><label>Card link (paste after hosting)<input id="clink" type="url" placeholder="https://"></label><button id="send">Send card on WhatsApp</button><div id="list"></div></div>
+<div class="tab" id="content"><label>Language / भाषा <select id="lang" style="font-size:16px;padding:8px;width:100%"><option value="en">English</option><option value="hi">हिन्दी</option></select></label><label>RSVP WhatsApp number (customer / family)<input data-f="wa" type="tel" inputmode="numeric" placeholder="10 digit mobile number"></label></div>
+<div class="tab" id="sections"></div>
+<div class="tab" id="style"><div id="themes"></div></div>
+<div class="tab" id="deliver"><p>For photos, download the client file and host that file. Links carry text and style only.</p><p class="row" style="margin-top:10px"><button id="pdf">Download PDF card</button><button id="dl">Download client file (with photos)</button><button id="copyUrl">Copy client link</button><button class="ghost" id="export">Export JSON backup</button></p><p id="status" role="status"></p><textarea id="out" rows="3" hidden readonly></textarea></div>
+</div>
+<script id="app">
+const SRC='<!doctype html>'+document.documentElement.outerHTML;
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const def={intro:"You're invited to celebrate",name:'Aarav',age:'is turning 3!',message:'Come share cake, games and giggles with us.',dateIso:'2027-01-17T17:00:00+05:30',venue:'Sunshine Banquet Hall',address:'Main Road, Balaghat 481001',mapsUrl:'',hosts:'Priya & Rahul',gifts:'A little thank-you is waiting for every young guest.',
+timeline:'5:00 PM | Welcome\n5:30 PM | Games\n6:30 PM | Cake cutting\n7:30 PM | Dinner',dress:'Boys | Sky blue shirt | #a9cff5\nGirls | Ivory or pastel dress | #f6e7d2\nAdults | Navy or gold | #1F3B5B',feast:'Cake, Chaat counter, Pasta, Ice cream',fun:'Magic show, Tattoo art, Balloon games',wa:'',lang:'en',hide:'',show:'',about:'Favourite colour | Pink\nFavourite cartoon | Doraemon\nFavourite food | Ice cream\nDream | Doctor',family:'With blessings from Dada-Dadi and Nana-Nani',ages:'1 year, 2 years, 3 years, 4 years',p5:'',p6:'',p7:'',p8:'',theme:'blue',bg:'',font:'Great Vibes',p0:'',p1:'',p2:'',p3:'',p4:''};
+const labels={intro:'Opening line',name:'Child name',age:'Age line',message:'Message',dateIso:'Party date and time',venue:'Venue',address:'Address',mapsUrl:'Google Maps link',hosts:'Hosts',gifts:'Return gifts text',timeline:'Timeline (time | activity)',dress:'Dress code, 3 lines (who | outfit | colour)',feast:'Food (comma separated)',fun:'Entertainment (comma separated)',p0:'Main photo link',p1:'Gallery photo 1 link',p2:'Gallery photo 2 link',p3:'Gallery photo 3 link',p4:'Gallery photo 4 link',about:'About the child (label | answer)',family:'Family invitation message',ages:'Growing up ages (comma separated)',p5:'Growing up photo 1',p6:'Growing up photo 2',p7:'Growing up photo 3',p8:'Growing up photo 4'};
+const themes={blue:['Soft Blue','#DCEEFF','#C59B5F','#1F3B5B'],pink:['Blush Pink','#FBE0E6','#C27C88','#5B2A3C'],lav:['Lavender','#E8E0FA','#9A7FC7','#35285C'],mint:['Mint','#D9F3E6','#B8954F','#1D4A3A'],peach:['Peach','#FFE3D1','#D18452','#5A2E1C'],lemon:['Lemon','#FFF4C2','#C29B27','#4A3B12'],aqua:['Aqua','#D3F4F6','#2C9CA6','#123F4A'],red:['Royal Red','#F9D9D6','#B8893C','#6E1620'],purple:['Purple','#EEDCF5','#B08A3E','#4B1D5E'],grey:['Silver','#E6E9EF','#8C8F99','#222831']};
+const fonts=['Great Vibes','Dancing Script','Pacifico','Parisienne','Satisfy','Lobster','Playfair Display'];
+const view=window.INV?'client':new URLSearchParams(location.search).get('view');
+const demo=view==='demo';
+const client=view==='client'||view==='demo';
+const PIN='7310';
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+let data={...def},orders=read('inv_orders',[]),current=null;
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
+const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))));
+if(window.INV)Object.assign(data,window.INV);
+else if(location.hash.startsWith('#d=')){try{Object.assign(data,dec(location.hash.slice(3)))}catch{}}
+else if(!client)Object.assign(data,read('inv_draft',{}));
+const waNum=n=>{const d=String(n).replace(/\D/g,'').replace(/^0/,'');return d.length===10?'91'+d:d};
+const kid=()=>String(data.name).replace(/['’]s$/,'');
+const lines=s=>String(s).split('\n').filter(x=>x.trim()).map(x=>x.split('|').map(y=>y.trim()));
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text||'';if(cls)e.className=cls;return e};
+
+const T={'Share invitation':'निमंत्रण आगे भेजें','RSVP WhatsApp number (customer / family)':'RSVP के लिए WhatsApp नंबर (ग्राहक / परिवार)','Family invitation':'स्नेह निमंत्रण','Birthday star':'हमारा बर्थडे स्टार','Growing up':'बढ़ते कदम','Send your wishes':'अपनी शुभकामनाएँ भेजें','Send on WhatsApp':'WhatsApp पर भेजें','Scroll down':'नीचे देखें','Counting down':'बस कुछ ही समय बाकी','The celebration':'समारोह','Directions':'रास्ता देखें','Copy address':'पता कॉपी करें','Return gifts':'रिटर्न गिफ्ट','Little moments':'प्यारे पल','Party timeline':'पार्टी का कार्यक्रम','Dress code':'ड्रेस कोड','Feast':'दावत','Entertainment':'मनोरंजन','Will you join us?':'क्या आप आएंगे?','RSVP on WhatsApp':'WhatsApp पर बताएं','With love,':'सप्रेम,','Days':'दिन','Hours':'घंटे','Mins':'मिनट','Secs':'सेकंड',
+'Orders':'ऑर्डर','Content':'जानकारी','Style':'रंग-रूप','Deliver':'भेजें','Hide/Show':'हटाएं/दिखाएं','Close':'बंद करें','Save as new order':'नया ऑर्डर सेव करें','Update loaded order':'खुला ऑर्डर अपडेट करें','Download client file (with photos)':'ग्राहक की फाइल डाउनलोड करें (फोटो सहित)','Copy client link':'ग्राहक लिंक कॉपी करें','Copy demo link':'डेमो लिंक कॉपी करें','Export JSON backup':'बैकअप सेव करें',
+'Opening line':'शुरुआती लाइन','Child name':'बच्चे का नाम','Age line':'उम्र वाली लाइन','Message':'संदेश','Party date and time':'पार्टी की तारीख और समय','Venue':'स्थान','Address':'पता','Google Maps link':'Google Maps लिंक','Hosts':'आमंत्रित करने वाले','Return gifts text':'रिटर्न गिफ्ट की लाइन','Timeline (time | activity)':'कार्यक्रम (समय | काम)','Dress code, 3 lines (who | outfit | colour)':'ड्रेस कोड (कौन | कपड़े | रंग)','Food (comma separated)':'खाना (कॉमा से अलग करें)','Entertainment (comma separated)':'मनोरंजन (कॉमा से अलग करें)','Main photo':'मुख्य फोटो','Gallery photo 1':'गैलरी फोटो 1','Gallery photo 2':'गैलरी फोटो 2','Gallery photo 3':'गैलरी फोटो 3','Gallery photo 4':'गैलरी फोटो 4','Remove photo':'फोटो हटाएं'};
+const hi={about:'पसंदीदा रंग | गुलाबी\nपसंदीदा कार्टून | डोरेमोन\nपसंदीदा खाना | आइसक्रीम\nसपना | डॉक्टर',family:'दादा-दादी और नाना-नानी की ओर से स्नेह निमंत्रण',ages:'1 साल, 2 साल, 3 साल, 4 साल',intro:'आप सादर आमंत्रित हैं',age:'3 साल का हो रहा है!',message:'आइए, हमारे साथ केक, खेल और खुशियाँ बाँटिए।',gifts:'हर नन्हे मेहमान के लिए एक प्यारा तोहफ़ा।',timeline:'5:00 PM | स्वागत\n5:30 PM | खेल\n6:30 PM | केक कटिंग\n7:30 PM | भोजन',dress:'लड़के | आसमानी शर्ट | #a9cff5\nलड़कियाँ | हल्के रंग की ड्रेस | #f6e7d2\nबड़े | नेवी या गोल्डन | #1F3B5B',feast:'केक, चाट काउंटर, पास्ता, आइसक्रीम',fun:'मैजिक शो, टैटू आर्ट, गुब्बारा खेल'};
+const tr=x=>data.lang==='hi'&&T[x]||x;
+const val=k=>data.lang==='hi'&&data[k]===def[k]&&hi[k]||data[k];
+function translate(){
+ $$('main h2,.cue,#dir,#copyAddr,#rsvp,#wishBtn,#shareBtn,footer,#panel button,#content label').forEach(e=>{const n=e.firstChild;if(!n||n.nodeType!==3)return;n.en??=n.nodeValue.trim();n.nodeValue=tr(n.en)});
+}
+function hideParts(){
+ const off=data.hide.split(','),all=$$('main section.rv:not(.extra)'),f=$('#feast'),g=$('#fun');
+ const parts={photo:[all[0]],count:[all[1]],venue:[all[2]],gifts:[all[3]],gallery:[all[4]],timeline:[all[5]],dress:[all[6]],feast:[f.previousElementSibling,f],fun:[g.previousElementSibling,g],rsvp:[all[8]],footer:[$('footer')],deco:[$('#bow'),...$$('.bal,.conf,.cube')]};
+ for(const k in parts)parts[k].forEach(e=>e.style.display=off.includes(k)?'none':'');
+ all[7].style.display=off.includes('feast')&&off.includes('fun')?'none':'';
+}
+function render(){
+ $$('[data-k]').forEach(e=>e.textContent=val(e.dataset.k));
+ translate();hideParts();
+ const on=data.show.split(',');
+ for(const k of ['family','about','grow','wish'])$('#x_'+k).style.display=on.includes(k)&&(k!=='grow'||data.p5||data.p6||data.p7||data.p8)?'':'none';
+ $$('#content [data-g]').forEach(e=>{const g=e.dataset.g,off=/^p[1-4]$/.test(g)?data.hide.split(',').includes('gallery'):/^p[5-8]$|^ages$/.test(g)?!on.includes('grow'):(g==='about'||g==='family')&&!on.includes(g);e.style.display=off?'none':''});
+ $('#about').replaceChildren(...lines(val('about')).map(([a,b])=>{const p=el('p');p.append(el('b',a+': '),b||'');return p}));
+ const ages=String(val('ages')).split(',');
+ $$('#grow figure').forEach((f,n)=>{f.style.display=data['p'+(n+5)]?'':'none';f.lastChild.textContent=(ages[n]||'').trim()});
+ $$('[data-img]').forEach(e=>{const u=data[e.dataset.img];if(/^(https:\/\/|data:image\/)/.test(u))e.src=u;else e.src="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><text x="5" y="6.5" font-size="4" text-anchor="middle">🎂</text></svg>')});
+ const t=themes[data.theme]||themes.blue,css=document.documentElement.style;
+ css.setProperty('--top',data.bg||t[1]);css.setProperty('--gold',t[2]);css.setProperty('--navy',t[3]);
+ css.setProperty('--script',"'"+(fonts.includes(data.font)?data.font:fonts[0])+"'");
+ document.title=kid()+"'s birthday invitation";
+ const d=new Date(data.dateIso);
+ $('#when').textContent=isNaN(d)?'Date to be announced':d.toLocaleString(data.lang==='hi'?'hi-IN':'en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Kolkata'});
+ $('#dir').href=/^https?:\/\//.test(data.mapsUrl)?data.mapsUrl:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(data.venue+', '+data.address);
+ $('#timeline').replaceChildren(...lines(val('timeline')).map(([t,a])=>{const li=el('li');li.append(el('b',t),el('div',a));return li}));
+ $('#dress').replaceChildren(...lines(val('dress')).map(([w,o,c])=>{const b=el('div','','card'),i=el('i');i.style.background=c||'';b.append(i,el('b',w),el('div',o));return b}));
+ for(const k of ['feast','fun'])$('#'+k).replaceChildren(...String(val(k)).split(',').filter(x=>x.trim()).map(x=>el('span',x.trim(),'pill')));
+ $('#rsvp').href='https://wa.me/'+waNum(data.wa)+'?text='+encodeURIComponent(data.lang==='hi'?'नमस्ते! हम '+kid()+' की बर्थडे पार्टी में आएंगे 🎉':"Hi! We will join "+kid()+"'s birthday party 🎉");
+ tick();
+}
+function tick(){
+ const t=new Date(data.dateIso)-Date.now(),box=$('#count');
+ if(isNaN(t)||t<=0){box.textContent=isNaN(t)?(data.lang==='hi'?'तारीख जल्द बताई जाएगी':'Date to be announced'):(data.lang==='hi'?'पार्टी का समय हो गया! 🎉':"It's party time! 🎉");return}
+ let s=Math.floor(t/1000);
+ box.replaceChildren(...[['Days',86400],['Hours',3600],['Mins',60],['Secs',1]].map(([n,u])=>{const b=el('div');b.append(el('b',String(Math.floor(s/u))),tr(n));s%=u;return b}));
+}
+function copy(text,btn){
+ const done=m=>{const old=btn.dataset.l||(btn.dataset.l=btn.textContent);btn.textContent=m;setTimeout(()=>{btn.textContent=old;delete btn.dataset.l},1800)};
+ const fail=()=>prompt('Copy this:',text);
+ navigator.clipboard?navigator.clipboard.writeText(text).then(()=>done('Copied'),fail):fail();
+}
+$('#wishBtn').onclick=()=>{const t=$('#wishText').value.trim();if(!t)return $('#wishText').focus();window.open('https://wa.me/'+waNum(data.wa)+'?text='+encodeURIComponent(data.name+': '+t),'_blank','noopener')};
+$('#shareBtn').onclick=()=>{const text=(data.lang==='hi'?'🎂 '+kid()+' की बर्थडे पार्टी में आप आमंत्रित हैं!':"🎂 You're invited to "+kid()+"'s birthday party!")+'\n📅 '+$('#when').textContent+'\n📍 '+data.venue+(location.protocol.startsWith('http')?'\n\n'+location.href.split('#')[0]:'');window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')};
+$('#copyAddr').onclick=e=>copy(data.venue+', '+data.address,e.target);
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;$('#bar').style.width=(m>0?scrollY/m*100:0)+'%'},{passive:true});
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:0,rootMargin:'0px 0px -30px'});$$('.rv').forEach(e=>io.observe(e))}else $$('.rv').forEach(e=>e.classList.add('in'));
+for(let n=0;n<18;n++){const c=el('i','','conf');c.style.cssText=`left:${Math.random()*100}%;background:${['var(--gold)','#a9cff5','#f6a9bd','#b9e3c6'][n%4]};animation-duration:${6+Math.random()*6}s;animation-delay:${-Math.random()*12}s`;document.body.append(c)}
+render();setInterval(tick,1000);
+if(!client){
+ const unlock=()=>{$('#fab').hidden=false;$('#look').hidden=false;$('#lock').hidden=true;try{sessionStorage.setItem('inv_ok','1')}catch{}};
+ let taps=0,timer;
+ $('h1').addEventListener('click',()=>{clearTimeout(timer);timer=setTimeout(()=>taps=0,2500);if(++taps>=5){taps=0;$('#pin').value='';$('#lock').hidden=false;$('#pin').focus()}});
+ $('#pinOk').onclick=()=>{if($('#pin').value===PIN)unlock();else{$('#pin').value='';$('#pin').placeholder='Wrong PIN'}};
+ $('#lockBtn').onclick=()=>{for(const i of ['panel','pick','fab','look'])$('#'+i).hidden=true;try{sessionStorage.removeItem('inv_ok')}catch{}};
+ $('#pinNo').onclick=()=>$('#lock').hidden=true;
+ try{if(sessionStorage.getItem('inv_ok'))unlock()}catch{}
+}
+$$('.grid').forEach(g=>{let pause=0;const nav=el('div','','nav'),prev=el('button','‹','ghost'),num=el('span'),next=el('button','›');g.after(nav);nav.append(prev,num,next);
+ prev.setAttribute('aria-label','Previous photo');next.setAttribute('aria-label','Next photo');
+ const items=()=>[...g.children].filter(x=>x.offsetParent);
+ const index=()=>{const l=items();if(g.scrollLeft+g.clientWidth>=g.scrollWidth-5)return l.length-1;let best=0;l.forEach((x,i)=>{if(Math.abs(x.offsetLeft-g.scrollLeft)<Math.abs(l[best].offsetLeft-g.scrollLeft))best=i});return best};
+ const count=()=>{const n=items().length;nav.style.display=n>1?'':'none';if(n)num.textContent=(index()+1)+' / '+n};
+ const go=d=>{const l=items();if(l.length<2)return;const i=(index()+d+l.length)%l.length;g.scrollTo({left:l[i].offsetLeft,behavior:'smooth'})};
+ prev.onclick=()=>{pause=Date.now()+6000;go(-1)};next.onclick=()=>{pause=Date.now()+6000;go(1)};
+ g.addEventListener('scroll',count,{passive:true});['touchstart','pointerdown','wheel'].forEach(n=>g.addEventListener(n,()=>pause=Date.now()+6000,{passive:true}));
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let ticks=0;
+ setInterval(()=>{count();if(++ticks%3===0&&!still&&Date.now()>pause)go(1)},1000)});
+const changed=()=>{if(!demo)write('inv_draft',data);render()};
+function pickers(box){
+ const c=el('div','','opts'),f=el('div','','opts'),l=el('label','Any other background colour'),i=el('input');
+ for(const k in themes){const b=el('button',themes[k][0],'ghost');b.style.background=themes[k][1];b.style.color=themes[k][3];b.style.borderColor=themes[k][2];b.onclick=()=>{data.theme=k;data.bg='';changed()};c.append(b)}
+ i.type='color';i.value=data.bg||'#dceeff';i.oninput=()=>{data.bg=i.value;changed()};l.append(i);
+ for(const n of fonts){const b=el('button',n,'ghost');b.style.fontFamily="'"+n+"'";b.onclick=()=>{data.font=n;changed()};f.append(b)}
+ box.append(el('b','Colour'),c,l,el('b','Font'),f);
+}
+if(!client){
+ pickers($('#pick'));const done=el('button','Done');$('#pick').append(done);
+ $('#look').onclick=()=>{$('#pick').hidden=false;$('#panel').hidden=true};done.onclick=()=>$('#pick').hidden=true;
+}
+
+function makePdf(jpg,url){
+ const enc=new TextEncoder(),parts=[],off=[];let len=0;
+ const add=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length};
+ const obj=(n,head,stream)=>{off[n]=len;add(n+' 0 obj\n'+head);if(stream){add('\nstream\n');add(stream);add('\nendstream')}add('\nendobj\n')};
+ const draw='q 360 0 0 480 0 0 cm /Im0 Do Q',uri=encodeURI(url).replace(/[()\\]/g,'\\$&');
+ add('%PDF-1.4\n');
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+ obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+ obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 360 480] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R /Annots [6 0 R] >>');
+ obj(4,'<< /Type /XObject /Subtype /Image /Width 720 /Height 960 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>',jpg);
+ obj(5,'<< /Length '+draw.length+' >>',draw);
+ obj(6,'<< /Type /Annot /Subtype /Link /Rect [0 0 360 480] /Border [0 0 0] /A << /S /URI /URI ('+uri+') >> >>');
+ const x=len;add('xref\n0 7\n0000000000 65535 f \n'+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF');
+ return parts;
+}
+async function pdfCard(){
+ const url=$('#clink').value.trim();
+ if(!/^https:\/\//.test(url))return alert('Orders tab > Card link: https link paste karo.');
+ const c=el('canvas'),g=c.getContext('2d'),css=getComputedStyle(document.documentElement),v=n=>css.getPropertyValue(n).trim();
+ c.width=720;c.height=960;
+ const script=(fonts.includes(data.font)?data.font:fonts[0]);
+ try{await document.fonts.load("90px '"+script+"'")}catch{}
+ g.fillStyle=v('--top');g.fillRect(0,0,720,960);
+ g.strokeStyle=v('--gold');g.lineWidth=6;g.strokeRect(24,24,672,912);
+ g.textAlign='center';g.fillStyle=v('--navy');
+ const text=(t,y,font,max=620)=>{g.font=font;g.fillText(t,360,y,max)};
+ if(String(data.p0).startsWith('data:')){const im=new Image();im.src=data.p0;await im.decode();
+  const s=Math.max(420/im.width,420/im.height);g.save();g.beginPath();g.arc(360,290,210,0,7);g.clip();g.drawImage(im,360-im.width*s/2,290-im.height*s/2,im.width*s,im.height*s);g.restore();g.beginPath();g.arc(360,290,214,0,7);g.stroke()}
+ else text('🎂',360,'200px sans-serif');
+ text(val('intro'),565,'600 32px Nunito,sans-serif');
+ text(kid(),665,"100px '"+script+"',Kalam,cursive");
+ text(val('age'),725,'800 36px Nunito,sans-serif');
+ text($('#when').textContent,780,'28px Nunito,sans-serif');
+ g.beginPath();g.rect(110,825,500,80);g.fill();g.fillStyle='#fff';
+ text(data.lang==='hi'?'👉 कार्ड खोलने के लिए टैप करें':'👉 Tap to open invitation',877,'800 30px Nunito,sans-serif',470);
+ const jpg=Uint8Array.from(atob(c.toDataURL('image/jpeg',.9).split(',')[1]),x=>x.charCodeAt(0));
+ const a=el('a');a.href=URL.createObjectURL(new Blob(makePdf(jpg,url),{type:'application/pdf'}));a.download=kid().replace(/[\\/:*?"<>|]/g,'')+'-Invitation.pdf';a.click();
+}
+function save(text,type,name){const a=el('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function link(v){const o={...data};for(let n=0;n<9;n++)if(o['p'+n].startsWith('data:'))o['p'+n]='';return location.href.split(/[?#]/)[0]+'?view='+v+'#d='+enc(o)}
+function shrink(file){return createImageBitmap(file).then(b=>{const s=Math.min(1,800/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.75)})}
+if(!client&&!demo){
+ for(const k in labels){const l=el('label',labels[k]),i=el(['timeline','dress','about','family'].includes(k)?'textarea':'input');i.dataset.f=k;l.dataset.g=k;if(i.tagName==='TEXTAREA')i.rows=4;if(/^p\d$/.test(k)){
+  l.firstChild.textContent=labels[k].replace(' link','');i.type='file';i.accept='image/*';delete i.dataset.f;
+  const x=el('button','Remove photo','ghost');x.dataset.g=k;i.onchange=()=>i.files[0]&&shrink(i.files[0]).then(u=>{data[k]=u;changed()},()=>alert('This photo could not be read. Try a JPG or PNG.'));
+  x.onclick=()=>{data[k]='';i.value='';changed()};l.append(i);$('#content').append(l,x);continue}
+ l.append(i);$('#content').append(l)}
+ const when=$('[data-f=dateIso]');when.type='datetime-local';delete when.dataset.f;
+ when.oninput=()=>{data.dateIso=when.value?when.value+':00+05:30':'';changed()};
+ $('#lang').onchange=e=>{data.lang=e.target.value;changed()};
+ const names={photo:'Main photo / मुख्य फोटो',count:'Countdown / उलटी गिनती',venue:'Date & venue / तारीख और स्थान',gifts:'Return gifts / रिटर्न गिफ्ट',gallery:'Gallery / गैलरी',timeline:'Timeline / कार्यक्रम',dress:'Dress code / ड्रेस कोड',feast:'Feast / दावत',fun:'Entertainment / मनोरंजन',rsvp:'RSVP',footer:'Footer / अंतिम लाइन',deco:'Bow & balloons / सजावट'};
+ const boxes={};
+ $('#sections').append(el('p','Untick to hide / हटाने के लिए टिक हटाएं'));
+ for(const k in names){const l=el('label'),c=el('input');c.type='checkbox';boxes[k]=c;c.onchange=()=>{data.hide=Object.keys(boxes).filter(x=>!boxes[x].checked).join(',');changed()};l.append(c,names[k]);$('#sections').append(l)}
+ const extra={},en={family:'Family invitation / स्नेह निमंत्रण',about:'About birthday star / बर्थडे स्टार',grow:'Growing up photos / बढ़ते कदम',wish:'Wishes wall / शुभकामनाएँ'};
+ for(const k in en){const l=el('label'),c=el('input');c.type='checkbox';extra[k]=c;c.onchange=()=>{data.show=Object.keys(extra).filter(x=>extra[x].checked).join(',');changed()};l.append(c,en[k]);$('#sections').append(l)}
+ const fill=()=>{for(const k in extra)extra[k].checked=data.show.split(',').includes(k);$$('[data-f]').forEach(i=>i.value=data[i.dataset.f]);when.value=String(data.dateIso).slice(0,16);$('#lang').value=data.lang;for(const k in boxes)boxes[k].checked=!data.hide.split(',').includes(k)};
+ $$('[data-f]').forEach(i=>i.oninput=()=>{data[i.dataset.f]=i.value;changed()});
+ pickers($('#themes'));
+ const show=t=>{$$('.tab').forEach(x=>x.hidden=x.id!==t);$$('[data-t]').forEach(b=>b.classList.toggle('ghost',b.dataset.t!==t))};
+ $$('[data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));
+ $('#fab').onclick=()=>{$('#panel').hidden=false;$('#pick').hidden=true};$('#close').onclick=()=>$('#panel').hidden=true;
+ const store=()=>{if(!write('inv_orders',orders))alert('Could not save in this browser. Export a JSON backup.');list()};
+ function list(){
+  $('#list').replaceChildren(...orders.map(o=>{const r=el('div','','order'),a=el('button','Load'),x=el('button','Delete','ghost');
+   a.onclick=()=>{data={...def,...o.data};current=o.id;$('#oname').value=o.title;$('#cphone').value=o.phone||'';$('#clink').value=o.link||'';fill();changed()};
+   x.onclick=()=>{if(confirm('Delete '+o.title+'?')){orders=orders.filter(y=>y!==o);store()}};
+   r.append(el('span',o.title),a,x);return r}));
+ }
+ $('#send').onclick=()=>{const p=waNum($('#cphone').value),u=$('#clink').value.trim();if(p.length<11)return alert('Enter the customer mobile number.');if(!u)return alert('Paste the card link first.');window.open('https://wa.me/'+p+'?text='+encodeURIComponent('नमस्ते! 🎂 आपका birthday invitation card तैयार है:\n'+u),'_blank','noopener')};
+ $('#save').onclick=()=>{current=Date.now();orders.push({id:current,title:$('#oname').value||data.name,phone:$('#cphone').value,link:$('#clink').value,data:{...data}});store()};
+ $('#update').onclick=()=>{const o=orders.find(y=>y.id===current);if(!o)return alert('Load an order first.');o.title=$('#oname').value||o.title;o.data={...data};o.phone=$('#cphone').value;o.link=$('#clink').value;store()};
+ $('#pdf').onclick=()=>pdfCard().catch(()=>alert('PDF card nahi ban paya.'));
+ $('#dl').onclick=()=>{
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  let base=$('#clink').value.trim();base=/^https:\/\//.test(base)?base.split(/[?#]/)[0].replace(/index\.html$/,'').replace(/\/?$/,'/'):'';
+  const pic=base&&String(data.p0).startsWith('data:'),title='🎂 '+kid()+(data.lang==='hi'?' का बर्थडे निमंत्रण':"'s Birthday Invitation"),desc=$('#when').textContent+' • '+data.venue;
+  const meta='<title>'+esc(title)+'</title><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(desc)+'">'+(base?'<meta property="og:url" content="'+esc(base)+'">':'')+(pic?'<meta property="og:image" content="'+esc(base)+'preview.jpg">':'');
+  save(SRC.replace('<title>Birthday Invitation</title>',()=>meta).replace('<script id="app">',()=>'<script>window.INV='+JSON.stringify(data).replace(/</g,'\\u003c')+'<\/script><script id="app">'),'text/html','index.html');
+  if(pic){const a=el('a');a.href=data.p0;a.download='preview.jpg';a.click()}
+ };
+ $('#copyUrl').onclick=e=>{const url=link('client');$('#out').hidden=false;$('#out').value=url;$('#status').textContent=location.protocol.startsWith('http')?'':'This is a local file link. Host the file before sending it.';copy(url,e.target)};
+ $('#export').onclick=()=>{save(JSON.stringify({current:data,orders},null,2),'application/json','invitation-backup.json')};
+ fill();list();show('content');render();
+}
+</script>
+</body></html>
